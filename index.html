@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小宝的木刻工坊 · 裕华攻坚战</title>
+<meta name="theme-color" content="#faf0da"><meta name="description" content="和小宝一起刻木板、滚油墨、揭印画。用双手或触屏体验黑白木刻。">
+<link rel="preload" href="art/brush.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="fiber" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".49" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs></svg>
+<header id="bar">
+<button data-do="home" id="homebtn" aria-label="返回首页" hidden><i data-i="home"></i><span>回到桌前</span></button>
+<div class="actions">
+<button id="handbtn" data-do="camera"><i data-i="hand"></i><span>手势模式</span></button>
+<button id="audio" data-do="sound" aria-label="关闭音效" title="音效"><i data-i="volume"></i></button>
+<button data-do="help" aria-label="玩法说明" title="玩法说明"><i data-i="help"></i></button>
+<button id="full" data-do="full" aria-label="全屏显示" title="全屏"><i data-i="expand"></i></button>
+</div></header>
+<main id="home">
+<div class="scene"></div>
+<div class="intro">
+<h1>小宝的木刻工坊<em>木<br>刻</em></h1>
+<p>跟着小宝，亲手印出故事里的那幅画。</p>
+<div class="choices"><button class="primary" data-do="start"><i data-i="roller"></i>开始制作</button><button data-do="tools"><i data-i="book"></i>认识工具</button></div>
+</div>
+<div class="desk"><img src="art/desk.webp" alt="铅笔画稿、墨滚、木刻刀和一幅军民相迎的木刻版画"><div id="spots"></div><button id="story" data-do="movie"><i data-i="play"></i>看动画</button></div>
+</main>
+<main id="work" hidden>
+<nav id="steps" aria-label="木刻流程"></nav>
+<div class="bodywork">
+<div class="guide"><div class="portrait"></div><div><h2 id="heading"></h2><p id="instruction"></p></div></div>
+<div id="stage"><canvas id="board" width="1536" height="768" aria-label="木刻工作台" tabindex="0"></canvas>
+<div id="toolCursor"></div>
+<div id="cue"></div><div id="stamps"></div>
+</div>
+<div id="meter"><span></span></div>
+<div id="foot"><div id="extras"></div><div id="go"></div></div>
+</div>
+</main>
+<dialog id="popup"><button class="close" aria-label="关闭" data-do="close"><i data-i="close"></i></button><div id="inner"></div></dialog>
+<div id="camera" hidden><video muted autoplay playsinline></video><div id="state">准备中</div><button data-do="stop" aria-label="关闭摄像头"><i data-i="close"></i></button></div>
+<div id="notice" role="status"></div>
+<div class="finger" hidden></div><div class="finger support" hidden></div>
+<img id="source" src="art/print.webp" hidden alt="">
+<script defer src="app.js"></script><script defer src="hands.js"></script>
+</body></html>
